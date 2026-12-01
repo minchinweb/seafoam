@@ -3,6 +3,7 @@ Changelog
 
 .. Added, Changed, Depreciated, Removed, Fixed, Security
 
+- :release:`2.20.0 <2026-11-30>`
 - :feature:`-` support *Beancount* Markdown-IT plugin
 - :feature:`-` support multipoint emojis; ties with *Fancy Tasklist* v1.5. c.f.
   `Fancy Tasklist Issue #4
