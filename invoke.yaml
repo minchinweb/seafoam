@@ -5,7 +5,7 @@ releaser:
     docs: docs
     test: test
     source: pelican
-    changelog: changelog.rst
+    changelog: docs/changelog.rst
     version: pelican/plugins/seafoam/constants.py
     test_command: none
     doc_command: none

@@ -3,6 +3,8 @@ Changelog
 
 .. Added, Changed, Depreciated, Removed, Fixed, Security
 
+- :release:`2.20.1 <2026-11-30>`
+- :bug:`-` update *Beancount* CSS for v1.0.1
 - :release:`2.20.0 <2026-11-30>`
 - :feature:`-` support *Beancount* Markdown-IT plugin
 - :feature:`-` support multipoint emojis; ties with *Fancy Tasklist* v1.5. c.f.

@@ -56,6 +56,13 @@
   border-top: 1px solid @bc-rule;
 }
 
+/* A transaction's footer spans the table under its rows: no top rule, and italic so it reads as a note. */
+.bc-register tr.bc-txn-footer td {
+  border-top: none;
+  font-style: italic;
+  white-space: normal;
+}
+
 .bc-register .bc-num {
   text-align: right;
   white-space: nowrap;
