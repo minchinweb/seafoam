@@ -3,6 +3,9 @@ Changelog
 
 .. Added, Changed, Depreciated, Removed, Fixed, Security
 
+- :feature:`-` support multipoint emojis; ties with *Fancy Tasklist* v1.5. c.f.
+  `Fancy Tasklist Issue #4
+  <https://github.com/minchinweb/minchin.md-it.fancy-tasklists/issues/4>`_.
 - :release:`2.19.2 <2026-08-03>`
 - :bug:`-` cleanup of tasknote "read more" links
 - :bug:`-` add default canonical URL's to several templates (to allow sites to
@@ -25,7 +28,7 @@ Changelog
   a half-done hourglass
 - :bug:`-` tweak code font size (from 90% to 83% of base size)
 - :release:`2.17.0 <2026-01-13>`
-- :feature:`-` additional CSS to add indicators added by *fancy tasklists*
+- :feature:`-` additional CSS to add indicators added by *Fancy Tasklists*
   v1.3.0 (🛒 (shopping), 💼 (briefcase), placeholders for ``z`` and ``Z``
   (sleeping?)).
 - :release:`2.16.0 <2026-01-08>`

@@ -80,6 +80,7 @@ span[data-task="x"],
 span[data-task="X"],
 span[data-task="z"],
 span[data-task="Z"],
+span[data-task="💤"],
 span[data-task="🚿"],
 span[data-task="⛪"],
 span[data-task="🦷"],
@@ -92,15 +93,17 @@ span[data-task="🎬"],
 span[data-task="📽"],
 span[data-task="🎞"],
 span[data-task="🎦"],
-// span[data-task="🚶‍♀️"],
-// span[data-task="🚶‍♂️"],
-// span[data-task="🏊‍♀️"],
-// span[data-task="🏊‍♂️"],
+span[data-task="🚶‍♀️"],
+span[data-task="🚶‍♂️"],
+span[data-task="🏊‍♀️"],
+span[data-task="🏊‍♂️"],
 span[data-task="🛒"],
-span[data-task="💼"] {
-// span[data-task="🧺"],
-// span[data-task="💈"]
-// span[data-task="✈️"] {
+span[data-task="💼"],
+span[data-task="🧺"],
+span[data-task="💈"],
+span[data-task="🛩"],
+span[data-task="✈"],
+span[data-task="✈️"] {
     .fa-icon();
     // .far();  // default to "regular"
     font-family: 'Font Awesome 6 Free';
@@ -471,7 +474,6 @@ span[data-task="🚿"] {
     }
 }
 
-
 // Church
 span[data-task="⛪"] {
     color: @flat-md-grey-dk;
@@ -518,7 +520,7 @@ span[data-task="📺"] {
 }
 
 // Film / Movie
-span[data-task="📽️"],  //  UTF-16, not working
+span[data-task="📽️"],
 span[data-task="🎥"],
 span[data-task="🎬"],
 span[data-task="📽"],
@@ -533,8 +535,8 @@ span[data-task="🎦"] {
 }
 
 // Walking
-span[data-task="🚶‍♀️"],   //  UTF-16, not working
-span[data-task="🚶‍♂️"] {  //  UTF-16, not working
+span[data-task="🚶‍♀️"],
+span[data-task="🚶‍♂️"] {
     color: @flat-aqua-lt;
     .fas();
     &:before {
@@ -543,8 +545,8 @@ span[data-task="🚶‍♂️"] {  //  UTF-16, not working
 }
 
 // Swimming
-span[data-task="🏊‍♀️"],   //  UTF-16, not working
-span[data-task="🏊‍♂️"] {  //  UTF-16, not working
+span[data-task="🏊‍♀️"],
+span[data-task="🏊‍♂️"] {
     color: @flat-aqua-lt;
     .fas();
     &:before {
@@ -579,31 +581,42 @@ span[data-task="💼"] {
     }
 }
 
-// // Laundry
-// span[data-task="🧺"] {
-//     color: @flat-lt-grey-dk;
-//     .fas();
-//     &:before {
-//         content: @fa-var-dice;
-//     }
-// }
+// Laundry
+span[data-task="🧺"] {
+    color: @flat-jeans-lt;
+    .fas();
+    &:before {
+        content: @fa-var-basket-shopping;  // placeholder
+    }
+}
 
-// // Barber Pole
-// span[data-task="💈"] {
-//     color: @flat-lt-grey-dk;
-//     .fas();
-//     &:before {
-//         content: @fa-var-dice;
-//     }
-// }
+// Barber Pole
+span[data-task="💈"] {
+    color: @flat-lt-grey-dk;
+    .fas();
+    &:before {
+        content: @fa-var-scissors;
+    }
+}
 
 // ZZZ / Sleeping
-// span[data-task="💤"],
+span[data-task="💤"],
 span[data-task="z"],
 span[data-task="Z"] {
     color: @flat-lavender-lt;
     .fas();
     &:before {
         content: @fa-var-z;  // placeholder
+    }
+}
+
+// Plane/Travel/Flight Simulator
+span[data-task="🛩"],
+span[data-task="✈"],
+span[data-task="✈️"] {
+    color: @flat-sunflower-lt;
+    .fas();
+    &:before {
+        content: @fa-var-plane;
     }
 }

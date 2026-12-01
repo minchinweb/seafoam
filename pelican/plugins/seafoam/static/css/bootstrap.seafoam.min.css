@@ -19509,6 +19509,7 @@ span[data-task="x"],
 span[data-task="X"],
 span[data-task="z"],
 span[data-task="Z"],
+span[data-task="💤"],
 span[data-task="🚿"],
 span[data-task="⛪"],
 span[data-task="🦷"],
@@ -19521,8 +19522,17 @@ span[data-task="🎬"],
 span[data-task="📽"],
 span[data-task="🎞"],
 span[data-task="🎦"],
+span[data-task="🚶‍♀️"],
+span[data-task="🚶‍♂️"],
+span[data-task="🏊‍♀️"],
+span[data-task="🏊‍♂️"],
 span[data-task="🛒"],
-span[data-task="💼"] {
+span[data-task="💼"],
+span[data-task="🧺"],
+span[data-task="💈"],
+span[data-task="🛩"],
+span[data-task="✈"],
+span[data-task="✈️"] {
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   display: inline-block;
@@ -20356,6 +20366,37 @@ span[data-task="💼"] {
 span[data-task="💼"]:before {
   content: "\f0b1";
 }
+span[data-task="🧺"] {
+  color: #5d9cec;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: var(--fa-display, inline-block);
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+}
+span[data-task="🧺"]:before {
+  content: "\f291";
+}
+span[data-task="💈"] {
+  color: #e6e9ed;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: var(--fa-display, inline-block);
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+}
+span[data-task="💈"]:before {
+  content: "\f0c4";
+}
+span[data-task="💤"],
 span[data-task="z"],
 span[data-task="Z"] {
   color: #ac92ec;
@@ -20369,9 +20410,29 @@ span[data-task="Z"] {
   font-family: 'Font Awesome 6 Free';
   font-weight: 900;
 }
+span[data-task="💤"]:before,
 span[data-task="z"]:before,
 span[data-task="Z"]:before {
   content: "\5a";
+}
+span[data-task="🛩"],
+span[data-task="✈"],
+span[data-task="✈️"] {
+  color: #ffce54;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: var(--fa-display, inline-block);
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+}
+span[data-task="🛩"]:before,
+span[data-task="✈"]:before,
+span[data-task="✈️"]:before {
+  content: "\f072";
 }
 body {
   padding-top: 70px;

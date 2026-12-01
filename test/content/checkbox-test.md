@@ -71,9 +71,19 @@ Likely requires `minchin.pelican.readers.commonmark` and
 - [📽] `[📽]` Film / Movie
 - [🎞] `[🎞]` Film / Movie
 - [🎦] `[🎦]` Film / Movie
+- [📽️] `[📽️]` Film / Movie -- multipoint
 - [🎲] `[🎲]` Dice / Play
 - [🛒] `[🛒]` shopping
 - [💼] `[💼]` suitcase for professional/work?
+- [🚶‍♀️] `[🚶‍♀️]` Walking -- multipoint
+- [🚶‍♂️] `[🚶‍♂️]` Walking -- multipoint
+- [🏊‍♀️] `[🏊‍♀️]` Swimming -- multipoint
+- [🏊‍♂️] `[🏊‍♂️]` Swimming -- multipoint
+- [🛩] `[🛩]` plane/travel -- multipoint
+- [✈] `[✈]` plane/travel -- multipoint
+- [✈️] `[✈️]` plane/travel -- multipoint
+- [🧺] `[🧺]` laundry basket
+- [💈] `[💈]` barber pole for shave/haircut
 
 Placeholders:
 
@@ -81,21 +91,13 @@ Placeholders:
 - [~] `[~]` conflict
 - [z] `[z]` zzz sleeping
 - [Z] `[Z]` zzz sleeping
+- [💤] `[💤]` zzz sleeping -- multipoint
 
 Not (yet?) working:
 
-- [📽️] `[📽️]` Film / Movie -- assumed **UTF-16**, not working
-- [🚶‍♀️] `[🚶‍♀️]` Walking -- assumed **UTF-16**, not working
-- [🚶‍♂️] `[🚶‍♂️]` Walking -- assumed **UTF-16**, not working
-- [🏊‍♀️] `[🏊‍♀️]` Swimming -- assumed **UTF-16**, not working
-- [🏊‍♂️] `[🏊‍♂️]` Swimming -- assumed **UTF-16**, not working
 
 Possible future additions:
 
-- [💤] `[💤]` zzz sleeping
-- [✈️] `[✈️]` plane/travel -- assumed **UTF-16**, not working
-- [🧺] `[🧺]` laundry basket?
-- [💈] `[💈]` barber pole for shave/haircut?
 
 ---
 
