@@ -20426,6 +20426,86 @@ span[data-task="✈"]:before,
 span[data-task="✈️"]:before {
   content: "\f072";
 }
+/*
+ * Register styles for Beancount Register
+ *
+ * Same class names as the Obsidian plugin, so the layout matches. Colours are
+ * plain values with a custom property per colour.
+ */
+.bc-block {
+  --bc-accent: #430000;
+  --bc-accent-soft: #b30000;
+  --bc-rule: #ddd;
+  --bc-hover: #ffffff;
+  --bc-error: #a94442;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.bc-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.35em 0.75em;
+  background: var(--bc-accent);
+  color: #222;
+  font-weight: 600;
+  border-radius: 4px 4px 0 0;
+}
+.bc-title-currency {
+  font-variant-numeric: tabular-nums;
+}
+.bc-register {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+.bc-register th {
+  padding: 0.3em 0.5em;
+  text-align: left;
+  font-weight: 600;
+  background: var(--bc-accent-soft);
+  border-bottom: 2px solid var(--bc-accent);
+}
+.bc-register td {
+  padding: 0.25em 0.5em;
+  vertical-align: top;
+  border-bottom: 1px solid var(--bc-rule);
+}
+.bc-register .bc-txn-start td {
+  border-top: 1px solid var(--bc-rule);
+}
+.bc-register .bc-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* Dates never wrap. */
+.bc-register .bc-col-date {
+  white-space: nowrap;
+}
+/* The flag is one character wide. */
+.bc-register .bc-col-flag {
+  width: 1ch;
+  padding-left: 0.25em;
+  padding-right: 0.25em;
+  text-align: center;
+}
+/* Text columns wrap, but keep a readable minimum width. */
+.bc-register .bc-col-payee,
+.bc-register .bc-col-account,
+.bc-register .bc-col-memo {
+  min-width: 6em;
+  overflow-wrap: anywhere;
+}
+.bc-register tbody tr:hover td {
+  background: var(--bc-hover);
+}
+.bc-error {
+  margin-top: 0.5em;
+  font-size: 0.85em;
+  color: var(--bc-error);
+}
 body {
   padding-top: 70px;
 }

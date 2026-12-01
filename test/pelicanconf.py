@@ -8,8 +8,12 @@ except ImportError:
 try:
     from minchin.md_it import fancy_tasklists
 except ImportError:
-    fancy_tasklist = None
+    fancy_tasklists = None
 
+try:
+    from minchin.md_it import beancount
+except ImportError:
+    beancount = None
 
 # # set both to true to debug templates
 # SEAFOAM_DEV_MODE = True
@@ -90,4 +94,10 @@ if commonmark and fancy_tasklists:
     COMMONMARK["extensions"].append(
         # minchin.md_it.fancy_tasklists.fancy_tasklists_plugin,
         fancy_tasklists.fancy_tasklists_plugin,
+    )
+
+if commonmark and beancount:
+    COMMONMARK["extensions"].append(
+        # minchin.md_it.benacount.beancount_plugin,
+        beancount.beancount_plugin,
     )

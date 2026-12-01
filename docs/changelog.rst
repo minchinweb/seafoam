@@ -3,6 +3,7 @@ Changelog
 
 .. Added, Changed, Depreciated, Removed, Fixed, Security
 
+- :feature:`-` support *Beancount* Markdown-IT plugin
 - :feature:`-` support multipoint emojis; ties with *Fancy Tasklist* v1.5. c.f.
   `Fancy Tasklist Issue #4
   <https://github.com/minchinweb/minchin.md-it.fancy-tasklists/issues/4>`_.
