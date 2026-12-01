@@ -20433,11 +20433,6 @@ span[data-task="✈️"]:before {
  * plain values with a custom property per colour.
  */
 .bc-block {
-  --bc-accent: #430000;
-  --bc-accent-soft: #b30000;
-  --bc-rule: #ddd;
-  --bc-hover: #ffffff;
-  --bc-error: #a94442;
   overflow-x: auto;
   margin: 1em 0;
 }
@@ -20446,7 +20441,7 @@ span[data-task="✈️"]:before {
   justify-content: space-between;
   gap: 1em;
   padding: 0.35em 0.75em;
-  background: var(--bc-accent);
+  background: #430000;
   color: #222;
   font-weight: 600;
   border-radius: 4px 4px 0 0;
@@ -20464,16 +20459,16 @@ span[data-task="✈️"]:before {
   padding: 0.3em 0.5em;
   text-align: left;
   font-weight: 600;
-  background: var(--bc-accent-soft);
-  border-bottom: 2px solid var(--bc-accent);
+  background: #b30000;
+  border-bottom: 2px solid #430000;
 }
 .bc-register td {
   padding: 0.25em 0.5em;
   vertical-align: top;
-  border-bottom: 1px solid var(--bc-rule);
+  border-bottom: 1px solid #ddd;
 }
 .bc-register .bc-txn-start td {
-  border-top: 1px solid var(--bc-rule);
+  border-top: 1px solid #ddd;
 }
 .bc-register .bc-num {
   text-align: right;
@@ -20499,12 +20494,12 @@ span[data-task="✈️"]:before {
   overflow-wrap: anywhere;
 }
 .bc-register tbody tr:hover td {
-  background: var(--bc-hover);
+  background: #ffffff;
 }
 .bc-error {
   margin-top: 0.5em;
   font-size: 0.85em;
-  color: var(--bc-error);
+  color: #a94442;
 }
 body {
   padding-top: 70px;

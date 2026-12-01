@@ -5,13 +5,13 @@
  * plain values with a custom property per colour.
  */
 
-.bc-block {
-  --bc-accent: darken(@brand-primary, 12%);
-  --bc-accent-soft: @table-bg-accent;
-  --bc-rule:  @table-border-color;
-  --bc-hover: lighten(@body-bg, 6%);
-  --bc-error: @state-danger-text;
+@bc-accent: darken(@brand-primary, 12%);
+@bc-accent-soft: @table-bg-accent;
+@bc-rule:  @table-border-color;
+@bc-hover: lighten(@body-bg, 6%);
+@bc-error: @state-danger-text;
 
+.bc-block {
   overflow-x: auto;
   margin: 1em 0;
 }
@@ -21,7 +21,7 @@
   justify-content: space-between;
   gap: 1em;
   padding: 0.35em 0.75em;
-  background: var(--bc-accent);
+  background: @bc-accent;
   color: @text-color;
   font-weight: 600;
   border-radius: 4px 4px 0 0;
@@ -42,18 +42,18 @@
   padding: 0.3em 0.5em;
   text-align: left;
   font-weight: 600;
-  background: var(--bc-accent-soft);
-  border-bottom: 2px solid var(--bc-accent);
+  background: @bc-accent-soft;
+  border-bottom: 2px solid @bc-accent;
 }
 
 .bc-register td {
   padding: 0.25em 0.5em;
   vertical-align: top;
-  border-bottom: 1px solid var(--bc-rule);
+  border-bottom: 1px solid @bc-rule;
 }
 
 .bc-register .bc-txn-start td {
-  border-top: 1px solid var(--bc-rule);
+  border-top: 1px solid @bc-rule;
 }
 
 .bc-register .bc-num {
@@ -84,11 +84,11 @@
 }
 
 .bc-register tbody tr:hover td {
-  background: var(--bc-hover);
+  background: @bc-hover;
 }
 
 .bc-error {
   margin-top: 0.5em;
   font-size: 0.85em;
-  color: var(--bc-error);
+  color: @bc-error;
 }
