@@ -7,58 +7,52 @@ build-backend = "setuptools.build_meta"
 name = "seafoam"
 description = "Pelican theme, first used for Minchin.ca."
 dynamic = [
-    "version",
-    # "description",
-    "readme",
-    # "dependencies",
-    # "optional-dependencies",
+  "version",
+  # "description",
+  "readme",
+  # "dependencies",
+  # "optional-dependencies",
 ]
-authors = [
-    {name = "William Minchin", email="w_minchin@hotmail.com" },
-]
-maintainers = [
-    {name = "William Minchin", email="w_minchin@hotmail.com" },
-]
+authors = [{ name = "William Minchin", email = "w_minchin@hotmail.com" }]
+maintainers = [{ name = "William Minchin", email = "w_minchin@hotmail.com" }]
 dependencies = [
-    "pelican",
-    "pelican-image-process >= 2.1.1",
-    "pelican-jinja-filters >= 2.1.0",
-    "packaging",
-    "beautifulsoup4",
+  "pelican",
+  "pelican-image-process >= 2.1.1",
+  "pelican-jinja-filters >= 2.1.0",
+  "packaging",
+  "beautifulsoup4",
 ]
 license = "MIT"
-license-files = ["LICEN[CS]E*", ]
+license-files = ["LICEN[CS]E*"]
 classifiers = [
-    # 'Development Status :: 1 - Planning',
-    # 'Development Status :: 2 - Pre-Alpha',
-    # 'Development Status :: 3 - Alpha',
-    # "Development Status :: 4 - Beta",
-    "Development Status :: 5 - Production/Stable",
-    # 'Development Status :: 6 - Mature',
-    # 'Development Status :: 7 - Inactive',
-    "Environment :: Console",
-    "Framework :: Pelican :: Plugins",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
-    "Programming Language :: Python :: 3 :: Only",
-    "Natural Language :: English",
-    "Intended Audience :: Developers",
-    "Operating System :: OS Independent",
-    "Topic :: Software Development :: Libraries :: Python Modules",
+  # 'Development Status :: 1 - Planning',
+  # 'Development Status :: 2 - Pre-Alpha',
+  # 'Development Status :: 3 - Alpha',
+  # "Development Status :: 4 - Beta",
+  "Development Status :: 5 - Production/Stable",
+  # 'Development Status :: 6 - Mature',
+  # 'Development Status :: 7 - Inactive',
+  "Environment :: Console",
+  "Framework :: Pelican :: Plugins",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3 :: Only",
+  "Natural Language :: English",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 
 
 [project.optional-dependencies]
 # Extras are for *users* of the package (`pip install pkg[extra]`).
 # Tooling for working on the package goes in [dependency-groups].
-lxml = [
-    "lxml",
-]
+lxml = ["lxml"]
 
 [project.urls]
 # "Homepage" =
@@ -71,31 +65,28 @@ Changelog = "https://github.com/MinchinWeb/seafoam/blob/master/docs/changelog.rs
 [dependency-groups]
 # PEP 735; not published. `uv sync` installs `dev` by default.
 dev = [
-    "invoke >= 2.2",
-    "markdown",
-    "minchin.tasks >= 1.1",
-    "pytest >= 8",
-    # formatting runs on a new Python only; these releases need 3.11 (black) and
-    # 3.10 (isort), newer than `requires-python`
-    "black >= 26.12; python_version >= '3.11'",
-    "isort >= 9.0; python_version >= '3.11'",
-    "ruff >= 0.17",
-    # versions match the ones pinned in `format-check.yaml`
-    "taplo == 0.9.3",
-    "validate-pyproject[all] == 0.27",
-    { include-group = "release" },
+  "invoke >= 2.2",
+  "markdown",
+  "minchin.tasks >= 1.1",
+  "pytest >= 8",
+  # formatting runs on a new Python only; these releases need 3.11 (black) and
+  # 3.10 (isort), newer than `requires-python`
+  "black >= 26.12; python_version >= '3.11'",
+  "isort >= 9.0; python_version >= '3.11'",
+  "ruff >= 0.17",
+  # versions match the ones pinned in `format-check.yaml`
+  "taplo == 0.9.3",
+  "validate-pyproject[all] == 0.27",
+  { include-group = "release" },
 ]
 release = [
-    "minchin.releaser >= 0.8.2",
-    # less, installed via npm  # npm install less -g
-    "pygments",
+  "minchin.releaser >= 0.8.2",
+  # less, installed via npm  # npm install less -g
+  "pygments",
 ]
 
 [tool.setuptools.packages.find]
-include = [
-  "minchin*",
-  "pelican*"
-]
+include = ["minchin*", "pelican*"]
 exclude = [
   "build",
   "css_src",
@@ -109,9 +100,9 @@ exclude = [
 
 [tool.setuptools.dynamic]
 # this has to be the place the version is located via static analysis
-version = {attr = "pelican.plugins.seafoam.constants.__version__"}
+version = { attr = "pelican.plugins.seafoam.constants.__version__" }
 # description = {attr = "minchin.jrnl.__description__"}  # must be pulled from file
-readme = {file = ["README.rst"], content-type = "text/x-rst"}
+readme = { file = ["README.rst"], content-type = "text/x-rst" }
 
 [tool.setuptools.package-data]
 # theme files, shipped in the wheel and sdist (replaces MANIFEST.in)
