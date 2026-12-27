@@ -634,6 +634,8 @@ NEIGHBORS
   posts" index and the category-specific index. Requires the `neighbors
   <https://pypi.python.org/pypi/pelican-neighbors>`_ plugin to be both
   installed and activated (i.e. listed under ``PLUGINS``).
+OBSIDIAN_VAULT
+  Set to your vault's on-disk name to add "Open in Obsidian" links to each file
 OPEN_GRAPH_FB_APP_ID
   You can use this setting to provide a Facebook *app id*. See the
   ``USE_OPEN_GRAPH`` setting.

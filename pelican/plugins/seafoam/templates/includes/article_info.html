@@ -73,5 +73,15 @@
 
     {% if DISPLAY_SOURCE_PATH %}
         <span class="label label-default">Source File</span>&nbsp;<i class="fa fa-file"></i>&nbsp;{{ article.source_path | replace(PATH, "") }}
+    {% endif -%}
+
+    {# "Open in Obsidian" link #}
+    {%- if OBSIDIAN_VAULT and article.source_path %}
+        {# note path relative to PATH, forward slashes, without .md #}
+        {% set obsidian_note = article.source_path | replace("\\", "/") | replace(PATH | replace("\\", "/") ~ "/", "") %}
+        {% if obsidian_note.endswith(".md") %}
+            {% set obsidian_note = obsidian_note[:-3] %}
+        {% endif -%}
+        <a class="obsidian-link" href="obsidian://open?vault={{ OBSIDIAN_VAULT | urlencode }}&amp;file={{ obsidian_note | urlencode }}" title="Open in Obsidian" aria-label="Open in Obsidian"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-0.125em" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M12 1 20.5 7.5 17.5 21.5 12 23 6.5 21.5 3.5 7.5Z M12 6 15.5 9.5 12 18 8.5 9.5Z"/></svg></a>
     {% endif %}
 </footer><!-- /.post-info -->

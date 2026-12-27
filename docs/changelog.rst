@@ -3,6 +3,8 @@ Changelog
 
 .. Added, Changed, Depreciated, Removed, Fixed, Security
 
+- :feature:`-` add "Open in Obsidan" links via the new ``OBSIDIAN_VAULT``
+  (name) setting
 - :release:`2.20.1 <2026-11-30>`
 - :bug:`-` update *Beancount* CSS for v1.0.1
 - :release:`2.20.0 <2026-11-30>`
