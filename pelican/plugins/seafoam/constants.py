@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 __title__ = "seafoam"
 __version__ = "2.20.2-dev"
 __description__ = "Pelican theme, first used for Minchin.ca."

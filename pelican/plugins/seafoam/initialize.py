@@ -1,10 +1,11 @@
 from __future__ import annotations
+
 import logging
+
+from pelican import __version__ as pelican_version
 
 from packaging.specifiers import SpecifierSet
 from packaging.version import Version
-
-from pelican import __version__ as pelican_version
 
 from .constants import (
     LOG_PREFIX,

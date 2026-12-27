@@ -1,10 +1,11 @@
 from __future__ import annotations
+
 import logging
+import pathlib
 
 from bs4 import BeautifulSoup
 
 from .constants import LOG_PREFIX
-import pathlib
 
 logger = logging.getLogger(__name__)
 
