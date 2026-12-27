@@ -150,7 +150,7 @@ def check_settings(pelican):
             logging.debug('%s added "article-feature" to IMAGE_PROCESS' % LOG_PREFIX)
         # "index feature" images are the header images, but displayed to the
         # side of the article summary on the index (or listing page)
-        # These can be scaled up. 
+        # These can be scaled up.
         if "index-feature" not in pelican.settings["IMAGE_PROCESS"].keys():
             pelican.settings["IMAGE_PROCESS"]["index-feature"] = [
                 "scale_in 263 263 True"
@@ -199,7 +199,10 @@ def check_settings(pelican):
         pelican.settings["TAGS_TEXT"] = "Tags"
 
     # Template debugging is only active if (Seafoam) Debug mode is generally on
-    if "SEAFOAM_TEMPLATE_DEBUG" not in pelican.settings.keys() or not seafoam_dev_mode_active(pelican):
+    if (
+        "SEAFOAM_TEMPLATE_DEBUG" not in pelican.settings.keys()
+        or not seafoam_dev_mode_active(pelican)
+    ):
         pelican.settings["SEAFOAM_TEMPLATE_DEBUG"] = False
         logging.debug(
             '%s SEAFOAM_TEMPLATE_DEBUG previously set manually. Is "%s"'

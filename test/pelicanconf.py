@@ -1,4 +1,3 @@
-
 try:
     from minchin.pelican.readers import commonmark
 except ImportError:
@@ -77,8 +76,6 @@ DISPLAY_BREADCRUMBS = True
 DISPLAY_CATEGORY_IN_BREADCRUMBS = True
 
 DISPLAY_SOURCE_PATH = True
-
-
 
 
 if commonmark:

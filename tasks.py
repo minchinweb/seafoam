@@ -102,8 +102,7 @@ def update_pygments(ctx):
 
     my_bar = None
     if progressbar:
-        my_bar = progressbar(maximum = len(PYGMENTS_STYLES))
-
+        my_bar = progressbar(maximum=len(PYGMENTS_STYLES))
 
     for style in PYGMENTS_STYLES:
         clean_style = style.replace("_", "-")
