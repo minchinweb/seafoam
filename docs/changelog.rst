@@ -3,6 +3,7 @@ Changelog
 
 .. Added, Changed, Depreciated, Removed, Fixed, Security
 
+- :support:`-` update auto-formatting
 - :feature:`-` add "Open in Obsidan" links via the new ``OBSIDIAN_VAULT``
   (name) setting
 - :release:`2.20.1 <2026-11-30>`

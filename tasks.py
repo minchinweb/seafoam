@@ -4,6 +4,17 @@ import sys
 from invoke import run, task
 
 try:
+    from minchin.tasks import (  # noqa: F401
+        check,
+        format_code,
+        lint,
+        update,
+        upgrade,
+    )
+except ImportError:
+    print("[WARN] minchin.tasks not installed.")
+
+try:
     from minchin.releaser import make_release
 except ImportError:
     print("[WARN] minchin.releaser not installed.")

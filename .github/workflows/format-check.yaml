@@ -1,0 +1,131 @@
+name: Format check
+
+# Formatting and linting (STYLE.md A1); tests are a separate run (test.yml).
+# Runs each tool in turn and commits its fixes separately, then pushes once, so
+# a run can add up to four commits: ruff (only if the repo configures it),
+# isort, black, then taplo (every tracked `.toml` file). Then it checks what no
+# tool could fix: leftover ruff problems, and `pyproject.toml` against the
+# packaging schemas (validate-pyproject).
+#
+# With a `uv.lock`, the tools come from the project's `dev` group (the same
+# versions as `invoke format`); without one, from `uvx` at the versions pinned
+# below.
+#
+# Every push to a branch of this repo runs it. Pull requests from forks run it
+# too, but can't be pushed to: their run fails instead if any tool changed
+# something. (A pull request from this repo is already covered by its pushes.)
+
+on:
+  push:
+    branches: [ "**" ]  # not tags
+  pull_request:
+  workflow_dispatch:
+
+# one run per branch (or fork pull request) at a time, so two runs don't push
+# over each other
+concurrency:
+  group: format-check-${{ github.event.pull_request.number || github.ref_name }}
+
+env:
+  # used only where there's no `uv.lock`
+  RUFF_VERSION: "0.17.7"
+  ISORT_VERSION: "9.0.2"
+  BLACK_VERSION: "26.12.0"
+  TAPLO_VERSION: "0.9.3"
+  VALIDATE_PYPROJECT_VERSION: "0.27"
+
+jobs:
+  format:
+    # pull requests from this repo are checked by their push runs
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        # the pull request's own branch (in a fork, if it came from one)
+        repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+        ref: ${{ github.head_ref || github.ref_name }}
+
+    - uses: astral-sh/setup-uv@v10.3.0
+
+    - name: Set up
+      run: |
+        git config --local user.email "actions@github.com"
+        git config --local user.name "GitHub Actions"
+        echo "START=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+        if [ -f uv.lock ]; then
+          run="uv run --only-group dev"
+          {
+            echo "RUFF=$run ruff"
+            echo "ISORT=$run isort"
+            echo "BLACK=$run black"
+            echo "TAPLO=$run taplo"
+            echo "VALIDATE_PYPROJECT=$run validate-pyproject"
+          } >> "$GITHUB_ENV"
+        else
+          {
+            echo "RUFF=uvx ruff@$RUFF_VERSION"
+            echo "ISORT=uvx isort@$ISORT_VERSION"
+            echo "BLACK=uvx black@$BLACK_VERSION"
+            echo "TAPLO=uvx taplo@$TAPLO_VERSION"
+            # `[all]` brings `packaging` and `trove-classifiers`, for full checks
+            echo "VALIDATE_PYPROJECT=uvx --from validate-pyproject[all]==$VALIDATE_PYPROJECT_VERSION validate-pyproject"
+          } >> "$GITHUB_ENV"
+        fi
+        if [ -f ruff.toml ] || [ -f .ruff.toml ] || grep -qs '^\s*\[tool\.ruff' pyproject.toml; then
+          echo "HAS_RUFF=true" >> "$GITHUB_ENV"
+        fi
+
+    # ruff first: it adds `from __future__ import annotations` (I002), which
+    # isort then sorts and black then formats. Without a ruff config it would
+    # check ruff's defaults, not the style guide's rules, so it is skipped.
+    - name: ruff
+      if: env.HAS_RUFF == 'true'
+      run: |
+        $RUFF check --fix || true  # leftover problems fail the last step
+        git add -A && git diff-index --cached --quiet HEAD || git commit -m '🤖 ruff fixes auto-applied'
+
+    - name: isort
+      run: |
+        $ISORT .
+        git add -A && git diff-index --cached --quiet HEAD || git commit -m '🤖 isort auto-applied'
+
+    - name: black
+      run: |
+        $BLACK .
+        git add -A && git diff-index --cached --quiet HEAD || git commit -m '🤖 black auto-applied'
+
+    - name: taplo
+      run: |
+        git ls-files -z '*.toml' | xargs -0 -r $TAPLO format
+        git add -A && git diff-index --cached --quiet HEAD || git commit -m '🤖 taplo auto-applied'
+
+    - name: Push changes
+      if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+      uses: ad-m/github-push-action@v1.3.0
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        branch: ${{ github.head_ref || github.ref_name }}
+
+    - name: Fail a fork's pull request that needs formatting
+      if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+      run: |
+        if [ "$(git rev-parse HEAD)" != "$START" ]; then
+          git log --oneline "$START..HEAD"
+          git diff "$START" HEAD
+          echo "::error::Formatting needed; run the tools above and push the result."
+          exit 1
+        fi
+
+    - name: Leftover ruff problems
+      if: env.HAS_RUFF == 'true'
+      run: $RUFF check
+
+    - name: validate-pyproject
+      # also when ruff found problems, so one run reports both
+      if: ${{ !cancelled() && hashFiles('pyproject.toml') != '' }}
+      run: $VALIDATE_PYPROJECT pyproject.toml

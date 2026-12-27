@@ -1,5 +1,0 @@
-include LICENSE.txt
-include README.rst
-include docs/CHANGELOG.rst
-recursive-include pelican/plugins/seafoam/static *.*
-recursive-include pelican/plugins/seafoam/templates *.*

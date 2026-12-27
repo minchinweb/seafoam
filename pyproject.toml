@@ -1,34 +1,7 @@
 [build-system]
-requires = ["setuptools >= 40.6.0", "wheel"]
+# v77 needed for SPDX `license` expressions (PEP 639)
+requires = ["setuptools >= 77"]
 build-backend = "setuptools.build_meta"
-
-[tool.setuptools.packages.find]
-include = [
-  "minchin*",
-  "pelican*"
-]
-exclude = [
-  "build",
-  "css_src",
-  "dist",
-  "docs",
-  "env",
-  "test",
-  "tests",
-  "vendor_src",
-]
-
-[tool.setuptools.dynamic]
-# this has to be the place the version is located via static analysis
-version = {attr = "pelican.plugins.seafoam.constants.__version__"}
-# description = {attr = "minchin.jrnl.__description__"}  # must be pulled from file
-readme = {file = ["README.rst"], content-type = "text/x-rst"}
-# dependencies = {file = [".requirements/base.in"]}
-
-[tool.setuptools.dynamic.optional-dependencies]
-# dev = {file = [".requirements/dev.in"] }
-# release = {file = [".requirements/release.in"] }
-# docs = {file = [".requirements/docs.in"] }
 
 [project]
 name = "seafoam"
@@ -81,57 +54,171 @@ classifiers = [
 
 
 [project.optional-dependencies]
+# Extras are for *users* of the package (`pip install pkg[extra]`).
+# Tooling for working on the package goes in [dependency-groups].
 lxml = [
     "lxml",
-]
-build = [
-    # "pip-tools",
-    "minchin.releaser >= 0.8.2",
-    # less, installed via npm  # npm install less -g
-    "pygments",
-    # "minchin.text",  # can use vendorized version in minchin.releaser
-]
-docs = [
-    # 'sphinx >= 1.4',  # theme requires at least 1.4
-    # 'cloud_sptheme >= 1.8',
-    # 'releases',
-    # 'Babel >= 1.3, != 2.0',  # 2.0 breaks on Windows
-]
-test = [
-    # 'green >= 1.9.4',  # v2 works
-    # 'coverage',
-    # 'isort',
-    # 'pydocstyle',
-    # 'pycodestyle',
-    # 'check-manifest'
-    "markdown",
-]
-dev = [
-    "markdown",
-    "invoke",
-]
-lint = [
-    "black",
-    "isort",
 ]
 
 [project.urls]
 # "Homepage" =
 "Bug Tracker" = "https://github.com/MinchinWeb/seafoam/issues"
-# Documentation = 
+# Documentation =
 Repository = "https://github.com/MinchinWeb/seafoam"
 Changelog = "https://github.com/MinchinWeb/seafoam/blob/master/docs/changelog.rst"
 # "Release Notes"
 
+[dependency-groups]
+# PEP 735; not published. `uv sync` installs `dev` by default.
+dev = [
+    "invoke >= 2.2",
+    "markdown",
+    "minchin.tasks >= 1.1",
+    "pytest >= 8",
+    # formatting runs on a new Python only; these releases need 3.11 (black) and
+    # 3.10 (isort), newer than `requires-python`
+    "black >= 26.12; python_version >= '3.11'",
+    "isort >= 9.0; python_version >= '3.11'",
+    "ruff >= 0.17",
+    # versions match the ones pinned in `format-check.yaml`
+    "taplo == 0.9.3",
+    "validate-pyproject[all] == 0.27",
+    { include-group = "release" },
+]
+release = [
+    "minchin.releaser >= 0.8.2",
+    # less, installed via npm  # npm install less -g
+    "pygments",
+]
+
+[tool.setuptools.packages.find]
+include = [
+  "minchin*",
+  "pelican*"
+]
+exclude = [
+  "build",
+  "css_src",
+  "dist",
+  "docs",
+  "env",
+  "test",
+  "tests",
+  "vendor_src",
+]
+
+[tool.setuptools.dynamic]
+# this has to be the place the version is located via static analysis
+version = {attr = "pelican.plugins.seafoam.constants.__version__"}
+# description = {attr = "minchin.jrnl.__description__"}  # must be pulled from file
+readme = {file = ["README.rst"], content-type = "text/x-rst"}
+
+[tool.setuptools.package-data]
+# theme files, shipped in the wheel and sdist (replaces MANIFEST.in)
+"pelican.plugins.seafoam" = ["static/**/*", "templates/**/*"]
+
+[tool.black]
+line-length = 88
+# Regex; also skips these paths when they are given explicitly. Target versions
+# come from `requires-python`.
+force-exclude = "/(_build|migrations)/"
 
 [tool.isort]
-# Maintain compatibility with Black
 profile = "black"
-
+line_length = 88
 # Sort imports within their section independent of the import type
 force_sort_within_sections = true
+known_first_party = ["minchin"]
+# also skip these paths when they are given explicitly
+extend_skip_glob = ["_build/*", "*/migrations/*"]
+filter_files = true
+# like black and ruff, skip what git ignores (e.g. an old `env/` folder)
+skip_gitignore = true
+# Framework sections are standard boilerplate; an unused one costs nothing.
+# Delete a section's name from `sections` only if its package clashes.
+known_django = ["django"]
+known_pelican = ["pelican"]
+sections = [
+  "FUTURE",
+  "STDLIB",
+  "DJANGO",
+  "PELICAN",
+  "THIRDPARTY",
+  "FIRSTPARTY",
+  "LOCALFOLDER",
+]
 
-# Designate "pelican" as separate import section
-known_pelican = "pelican"
-known_first_party = "minchin"
-sections = "FUTURE,STDLIB,THIRDPARTY,PELICAN,FIRSTPARTY,LOCALFOLDER"
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib"]
+# tests ship inside the package: minchin/<name>/tests/
+testpaths = ["minchin"]
+
+[tool.ruff]
+# also skip excluded paths when a path is given explicitly
+force-exclude = true
+# Generated code
+extend-exclude = ["_build", "**/migrations/*.py"]
+
+[tool.ruff.lint]
+# ruff only checks a short list of rules (STYLE.md F3); black formats and isort
+# sorts imports. `select` (not `extend-select`) replaces ruff's defaults. Add a
+# rule only if it is stable and uncontroversial, with a comment saying what it
+# is.
+# `CPY001` is preview-only. `explicit-preview-rules` limits preview to rules
+# selected by their full code, so no other rule changes behaviour.
+preview = true
+explicit-preview-rules = true
+select = [
+  "CPY001", # copyright notice at the top of each file
+  "I002",   # `from __future__ import annotations` in each file (`--fix` adds it)
+  "PTH",    # use pathlib
+  "F",      # pyflakes: undefined names, unused imports, star imports
+  "DJ",     # flake8-django; only matches Django code, so harmless elsewhere
+  "N818",   # exception names end in `Error` (`noqa` a deliberate exception)
+  # bugbear: only near-certain bugs, listed by code so a ruff upgrade doesn't
+  # switch on new ones (not B007/B009/B028: opinions; not B905/B911/B912:
+  # `strict=` on every call)
+  "B002", # `++x` does nothing in Python
+  "B003", # assigning to `os.environ` doesn't change the real environment
+  "B006", # mutable argument default (`def f(x=[])`)
+  "B008", # function call in an argument default (runs once, at import)
+  "B012", # `return`/`break`/`continue` in `finally` swallows the exception
+  "B014", # duplicate exception in one handler
+  "B015", # comparison that does nothing (meant `=` or `assert`?)
+  "B016", # raising a literal
+  "B017", # `assertRaises(Exception)` / `pytest.raises(Exception)`
+  "B018", # expression that does nothing
+  "B019", # `lru_cache`/`cache` on a method keeps `self` alive
+  "B020", # loop variable overwrites the iterable
+  "B021", # f-string as a docstring (Python doesn't see it as one)
+  "B023", # function in a loop uses the loop variable (late binding)
+  "B025", # duplicate exception in a `try`'s handlers
+  "B029", # `except ()` catches nothing
+  "B030", # `except` with something that isn't an exception class
+  "B031", # `itertools.groupby` group used twice (empty the second time)
+  "B032", # `x: 1` where `x = 1` was meant
+  "B033", # duplicate item in a set literal
+  "B035", # dict comprehension with a constant key
+  "B039", # mutable `ContextVar` default
+  "B904", # `raise` inside `except` without `from err` / `from None`
+]
+
+[tool.ruff.lint.flake8-copyright]
+# `notice-rgx` is ruff's default, written out. A notice looks like
+# `Copyright (c) 2026 Name`; add `author` to require a particular name.
+notice-rgx = "(?i)Copyright\\s+((?:\\(C\\)|©)\\s+)?\\d{4}((-|,\\s)\\d{4})*"
+# author = "Your Name"
+# Bytes. Skips empty and import-only `__init__.py` files.
+min-file-size = 1024
+
+[tool.ruff.lint.isort]
+# Rule I002 only; isort does the sorting. Empty files are skipped. Migrations
+# are kept out via `extend-exclude` above; settings files are exempt below.
+required-imports = ["from __future__ import annotations"]
+
+[tool.ruff.lint.per-file-ignores]
+# Settings files hold plain values, with nothing to annotate. Harmless if the
+# file doesn't exist in a project.
+"docs/conf.py" = ["I002"]   # Sphinx
+"pelicanconf.py" = ["I002"] # Pelican
+"publishconf.py" = ["I002"] # Pelican (`from pelicanconf import *`)
