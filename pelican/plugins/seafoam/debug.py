@@ -1,6 +1,6 @@
+from __future__ import annotations
 import logging
 
-from pelican import signals
 
 logger = logging.getLogger(__name__)
 

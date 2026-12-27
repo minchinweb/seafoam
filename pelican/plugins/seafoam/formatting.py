@@ -1,8 +1,10 @@
+from __future__ import annotations
 import logging
 
 from bs4 import BeautifulSoup
 
 from .constants import LOG_PREFIX
+import pathlib
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +24,7 @@ def table_fix(path, context):
     """
     REWRITE = False
 
-    with open(path, "r+", encoding=context["SEAFOAM_ENCODING"]) as f:
+    with pathlib.Path(path).open("r+", encoding=context["SEAFOAM_ENCODING"]) as f:
         soup = BeautifulSoup(f, context["SEAFOAM_PARSER"])
 
         for table in soup.find_all("table"):

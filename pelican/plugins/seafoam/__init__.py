@@ -4,6 +4,7 @@ Seafoam.
 
 This is a Pelican theme. This module is the helper code to go with it.
 """
+from __future__ import annotations
 
 from pathlib import Path
 

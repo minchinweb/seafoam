@@ -3,7 +3,6 @@
 # This folder is the Obsidian vault too, so PATH is "." as in a real vault.
 # Build from this folder:
 #   uv run --no-project --with-editable ../.. --with markdown pelican -s pelicanconf.py
-from pelican.plugins import seafoam
 
 PATH = "."
 OUTPUT_PATH = "output"
